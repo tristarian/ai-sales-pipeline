@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block main %}<main class="main pg-list"><div class="card"><table><thead><tr><th>Task</th><th>Deal</th><th>Due</th><th>Assignee</th></tr></thead><tbody>
+{% for t in tasks %}<tr><td>{{ t.title }}</td><td class="muted">{{ t.org or '' }}</td><td class="muted">{{ short_date(t.due_date, today) if t.due_date else '' }}</td><td class="muted">{{ t.assignee or '' }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No open tasks.</td></tr>{% endfor %}
+</tbody></table></div></main>{% endblock %}

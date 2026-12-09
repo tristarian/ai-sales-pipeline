@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>{{ title }} - Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/htmx.min.js" defer></script><script src="/static/app.js" defer></script>
+</head><body hx-boost="true" hx-headers='{{ {"X-CSRF-Token": csrf}|tojson }}'>
+<aside class="side"><div class="brand"><i></i>Pipeline</div><nav class="nav">{% for key, label, nav_icon, href in nav %}{% if key != "admin" or user.is_admin %}<a class="{{ 'on' if active == key else '' }}" href="{{ href }}">{{ icon(nav_icon) }}{{ label }}</a>{% endif %}{% endfor %}</nav>
+<div class="chip-user"><span class="av">{{ user.initials }}</span><div><b>{{ user.name }}</b><span>{{ 'Admin' if user.is_admin else 'Member' }}</span></div>
+<form method="post" action="/logout" hx-boost="false" class="signout"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button type="submit" title="Sign out" aria-label="Sign out">{{ icon('log-out') }}</button></form></div></aside>
+<div class="col"><header class="top"><h1>{{ title }}</h1><form class="search" method="get" action="/deals" role="search">{{ icon('search') }}<input type="search" name="q" value="{{ q }}" placeholder="Search deals, contacts, documents" aria-label="Search deals, contacts, documents"></form><div class="sp"></div>
+<a class="btn" href="/deals/new">{{ icon('plus') }}New deal</a></header>
+{% block main %}{% endblock %}</div>
+</body></html>

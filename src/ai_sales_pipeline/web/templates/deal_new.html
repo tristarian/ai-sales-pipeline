@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block main %}<main class="main pg-list"><form class="card form-card" method="post" action="/deals" hx-boost="false">
+<h3>New deal</h3>{% if error %}<div class="ban" role="alert">{{ error }}</div>{% endif %}
+<input type="hidden" name="csrf_token" value="{{ csrf }}">
+<label>Organization<input name="organization" value="{{ form.organization or '' }}" required></label>
+<label>Title<input name="title" value="{{ form.title or '' }}" required></label>
+<label>Value (USD)<input name="value" inputmode="decimal" value="{{ form.value or '0' }}" required></label>
+<div><button class="btn" type="submit">Create deal</button></div></form></main>{% endblock %}

@@ -1,0 +1,42 @@
+# The default onboarding template. Fields available in every text: contact.full_name, contact.first_name,
+# contact.email, organization.name, deal.title and sender (the deal owner). An unknown field is refused, never blanked.
+# due_days counts from the day the deal was won.
+name = "default"
+
+[welcome]
+subject = "Welcome to working with us on {{ deal.title }}"
+body = """Hi {{ contact.first_name }},
+
+Thank you for choosing us for {{ deal.title }}. Everyone at {{ organization.name }} who will work with us is
+welcome to join the kickoff call; I will send the details separately.
+
+In the meantime, please reply with the names of the people who should receive project updates, and with any access
+we will need to get started.
+
+Best regards,
+{{ sender }}
+"""
+
+[[checklist]]
+title = "Send the welcome email to {{ contact.full_name }} and book the kickoff call"
+due_days = 1
+
+[[checklist]]
+title = "Collect billing details and a purchase order number from {{ organization.name }}"
+due_days = 3
+
+[[checklist]]
+title = "Create the shared project space and invite {{ contact.full_name }}"
+due_days = 3
+
+[[checklist]]
+title = "Request the access and assets needed for {{ deal.title }}"
+due_days = 5
+
+[[checklist]]
+title = "Hold the kickoff call and agree the plan for {{ deal.title }}"
+due_days = 7
+
+[[checklist]]
+title = "Check in with {{ contact.full_name }} after the first week"
+due_days = 14

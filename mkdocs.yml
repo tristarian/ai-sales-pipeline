@@ -1,0 +1,34 @@
+site_name: AI Sales Pipeline
+site_description: "An internal CRM and proposal-automation system: structured sales data, plug-in AI workflows, a Postgres-backed queue."
+repo_name: VallarianConsulting/ai-sales-pipeline
+repo_url: https://github.com/VallarianConsulting/ai-sales-pipeline
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - admonition
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Writing a workflow: workflows.md
+  - The seeded dataset: seed-dataset.md
+  - Document intelligence: documents.md
+  - Proposal generation: proposals.md
+  - Follow-ups: followups.md
+  - Invoices and onboarding: invoices-onboarding.md
+  - Screens: web.md
+  - Security review (P1-P5): security-review-p1-p5-2026-12-09.md
+  - Eval reports:
+      - Extraction, held-out set: eval/extraction-report-heldout.md
+      - Extraction, tuning set: eval/extraction-report.md
+      - Extraction, first run: eval/extraction-report-run1.md
+      - Proposals, held-out set: eval/proposals-report-heldout.md
+      - Proposals: eval/proposals-report.md

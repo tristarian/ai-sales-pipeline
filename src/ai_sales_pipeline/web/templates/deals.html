@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block main %}<main class="main pg-list"><div class="card"><table><thead><tr><th>Deal</th><th>Title</th><th>Stage</th><th>Value</th><th>Owner</th></tr></thead><tbody>
+{% for d in deals %}<tr><td><b><a class="rowlink" href="/deals/{{ d.id }}">{{ d.org }}</a></b></td><td class="muted">{{ d.title }}</td><td><span class="pill accent">{{ stage_label(d.stage) }}</span></td><td>{{ money(d.value, d.currency) }}</td><td class="muted">{{ d.owner or '' }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{% if q %}No deals match "{{ q }}".{% else %}No deals yet.{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></main>{% endblock %}

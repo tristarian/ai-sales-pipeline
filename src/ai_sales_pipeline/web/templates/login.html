@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} - Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head><body class="login-body"><main class="login">
+<div class="brand"><i></i>Pipeline</div>
+<form class="card login-card" method="post" action="/login" autocomplete="on">
+<h3>Sign in</h3>
+{% if error %}<div class="ban" role="alert">{{ error }}</div>{% endif %}
+<input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next }}">
+<label>Email<input name="login" type="text" autocomplete="username" required autofocus></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="btn" type="submit">Sign in</button>
+</form></main></body></html>

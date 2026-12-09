@@ -1,0 +1,50 @@
+[project]
+name = "ai-sales-pipeline"
+version = "0.1.0"
+description = "An internal CRM and proposal-automation system: structured sales data, plug-in AI workflows, a Postgres-backed queue"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "httpx>=0.27",
+    "pypdf>=5",
+    "python-docx>=1.1",
+    "fpdf2>=2.8",
+    "jinja2>=3.1",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "itsdangerous>=2.2",
+    "argon2-cffi>=23.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "aiosmtpd>=1.4"]
+seed = ["fpdf2>=2.8", "python-docx>=1.1", "pypdf>=5"]
+docs = ["mkdocs-material>=9.5"]
+
+[project.scripts]
+asp-migrate = "ai_sales_pipeline.cli:migrate_main"
+asp-worker = "ai_sales_pipeline.cli:worker_main"
+asp-generate-seed = "ai_sales_pipeline.seed.cli:main"
+asp-bench-extraction = "ai_sales_pipeline.bench.extraction:main"
+asp-proposals = "ai_sales_pipeline.proposals.cli:main"
+asp-bench-proposals = "ai_sales_pipeline.bench.proposals:main"
+asp-followups = "ai_sales_pipeline.followups.cli:main"
+asp-invoices = "ai_sales_pipeline.billing.cli:main"
+asp-outbox = "ai_sales_pipeline.outbox_cli:main"
+asp-web = "ai_sales_pipeline.web.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ai_sales_pipeline" = ["schema/migrations/*.sql", "proposals/templates/*.md", "onboarding/templates/*.toml", "web/templates/*.html", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block main %}{% set st = {'draft': ('neutral', 'Draft'), 'in_review': ('neutral', 'In review'), 'approved': ('ok', 'Approved'), 'sent': ('accent', 'Sent'), 'rejected': ('danger', 'Rejected')} %}
+<main class="main pg-proposals"><div class="card tbl"><table><thead><tr><th>Deal</th><th>Template</th><th>Created</th><th>Flags</th><th>Status</th></tr></thead><tbody>
+{% for r in proposals %}<tr class="{{ 'sel' if p and r.id == p.id else '' }}"><td><b><a class="rowlink" href="/proposals?id={{ r.id }}">{{ r.org }}</a></b></td><td class="muted">{{ r.template_label }}</td><td class="muted">{{ short_date(r.created_at) }}</td><td><span class="pill {{ 'warn' if r.flag_count else 'neutral' }}">{{ r.flag_count }}</span></td><td><span class="pill {{ st[r.status][0] }}">{{ st[r.status][1] }}</span></td></tr>
+{% else %}<tr><td colspan="5" class="muted">No proposals yet.</td></tr>{% endfor %}</tbody></table></div>
+{% if p %}<aside class="card panel" id="panel"><div class="ph"><div class="muted sm">{{ p.org }}</div><h3>{{ p.title }}</h3></div>
+<div class="pb">{{ p.html }}</div>
+{% set draft = p.status == 'draft' %}{% set locked = p.flag_count and not p.flags_acknowledged %}
+<form class="pf" method="post" action="/proposals/{{ p.id }}/approve"><input type="hidden" name="csrf_token" value="{{ csrf }}">
+{% if error %}<div class="ban" role="alert">{{ error }}</div>{% endif %}
+{% if draft and p.flag_count %}<label class="ck"><input type="checkbox" class="box" name="acknowledge" value="1" id="ack" data-gate="#approve" data-hint="#approve-hint">Acknowledge flags <span class="muted sm">({{ p.flag_count }} {{ 'flag' if p.flag_count == 1 else 'flags' }} in this draft)</span></label>{% endif %}
+<div class="row"><button class="btn{{ ' dis' if (not draft) or p.flag_count else '' }}" id="approve" type="submit"{% if (not draft) or p.flag_count %} disabled{% endif %}>Approve</button><button class="btn ghost danger{{ '' if draft else ' dis' }}" type="submit" formaction="/proposals/{{ p.id }}/reject"{% if not draft %} disabled{% endif %}>Reject</button>{% if draft and p.flag_count %}<span class="hint" id="approve-hint">Review each flag before approving</span>{% elif not draft %}<span class="hint">{{ st[p.status][1] }}{% if p.reviewed_by %} by {{ p.reviewed_by }}{% endif %}</span>{% endif %}</div>
+{% set exportable = p.status in ('approved', 'sent') %}
+<div class="row">{% for fmt in ('pdf', 'docx') %}{% if exportable %}<a class="btn ghost sm" href="/proposals/{{ p.id }}/export/{{ fmt }}" hx-boost="false">{{ icon('file-down') }}Export {{ fmt|upper }}</a>{% else %}<button class="btn ghost dis sm" type="button" disabled>{{ icon('file-down') }}Export {{ fmt|upper }}</button>{% endif %}{% endfor %}{% if not exportable %}<span class="hint">Approve first</span>{% endif %}</div></form></aside>
+{% else %}<aside class="card panel"><div class="pb muted">Nothing to review.</div></aside>{% endif %}</main>{% endblock %}
