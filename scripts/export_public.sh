@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Export the tree at a given commit as a fresh, history-free repository and
 # prove it clean with gitleaks. This is the publish step: the public copy is
-# one commit, authored Vallarian <hello@example.com>, carrying no history.
+# one commit, authored Tristarian <hello@example.com>, carrying no history.
 #
 # Usage:
 #   scripts/export_public.sh <sha> [outdir]
@@ -30,12 +30,12 @@ git -C "$REPO_ROOT" archive "$SHA" | tar -x -C "$OUT"
 # One commit, no history, authored for the public copy.
 git -C "$OUT" init -q -b main
 git -C "$OUT" add -A
-GIT_AUTHOR_NAME="Vallarian" GIT_AUTHOR_EMAIL="hello@example.com" \
-GIT_COMMITTER_NAME="Vallarian" GIT_COMMITTER_EMAIL="hello@example.com" \
+GIT_AUTHOR_NAME="Tristarian" GIT_AUTHOR_EMAIL="hello@example.com" \
+GIT_COMMITTER_NAME="Tristarian" GIT_COMMITTER_EMAIL="hello@example.com" \
   git -C "$OUT" commit -q -m "Initial public import"
 
 # Prove it clean over its whole (single-commit) history.
 gitleaks detect --source "$OUT" --redact --exit-code 1
 
 COMMITS="$(git -C "$OUT" rev-list --count HEAD)"
-echo "exported ${SHA} -> ${OUT}: ${COMMITS} commit(s), author Vallarian <hello@example.com>, gitleaks clean"
+echo "exported ${SHA} -> ${OUT}: ${COMMITS} commit(s), author Tristarian <hello@example.com>, gitleaks clean"

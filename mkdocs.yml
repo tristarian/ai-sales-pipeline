@@ -1,7 +1,7 @@
 site_name: AI Sales Pipeline
 site_description: "An internal CRM and proposal-automation system: structured sales data, plug-in AI workflows, a Postgres-backed queue."
-repo_name: VallarianConsulting/ai-sales-pipeline
-repo_url: https://github.com/VallarianConsulting/ai-sales-pipeline
+repo_name: tristarian/ai-sales-pipeline
+repo_url: https://github.com/tristarian/ai-sales-pipeline
 docs_dir: docs
 
 theme:

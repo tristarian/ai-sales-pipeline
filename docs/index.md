@@ -5,7 +5,7 @@ clients, a pipeline board, AI reading of client documents, proposal drafts from
 templates, and follow-ups that never slip. Everything is structured data, and new
 workflows plug in without a rebuild.
 
-© Vallarian. All rights reserved.
+© Tristarian. All rights reserved.
 
 ## State of the build
 
